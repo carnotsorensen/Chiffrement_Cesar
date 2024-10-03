@@ -31,8 +31,8 @@ Il pourra éventuellement être nécessaire de [configurer le proxy](http://mave
     > La convention par défaut qu'utilise Maven est "Convention over Configuration", ce qui signifie que si nous respectons cette structure, nous n'aurons pas besoin de spécifier les chemins dans le fichier pom.xml. Maven les détecte automatiquement et configure les différentes phases (compilation, tests, etc.) en fonction de cette arborescence.
 1.  Examinez le projet Maven ainsi que le fichier de description et répondez aux questions suivantes :
     1.  Dans quel répertoire se trouvent les fichiers sources du projet ? Les sources des tests ?
-        > les fichiers sources du projet se trouvent dans src/main/java/fr/uvsq/cprog/mvnjunit/App.java
-        > les fichiers sources des tests du projet se trouvent dans src/test/java/fr/uvsq/cprog/mvnjunit/AppTest.java
+        > les fichiers sources du projet se trouvent dans `src/main/java/fr/uvsq/cprog/mvnjunit/App.java`
+        > les fichiers sources des tests du projet se trouvent dans `src/test/java/fr/uvsq/cprog/mvnjunit/AppTest.java`
     1. Quelles sont les coordonnées du projet ?
         >  groupId : fr.uvsq.cprog (Identifiant du groupe)
             artifactId : mvnjunit (Nom unique du projet )
@@ -62,7 +62,37 @@ Il pourra éventuellement être nécessaire de [configurer le proxy](http://mave
 1.  Ajoutez une classe `ChaineCryptee` et une classe `ChaineCrypteeTest` dans les répertoires et packages appropriés.
     Supprimez les classes d'exemple `App` et `AppTest`.
 1.  Énumérez une liste de cas de tests à réaliser en n'oubliant pas les cas d'erreur.
-    > RÉPONDRE ICI
+    > Test de base du chiffrement :
+        Entrée : A, décalage de 3.
+        Résultat attendu : D.
+
+      Test du déchiffrement avec décalage positif :
+        Entrée cryptée : D, décalage de 3.
+        Résultat attendu après décryptage : A.
+
+      Test avec plusieurs lettres :
+        Entrée : HELLO, décalage de 2.
+        Résultat attendu : JGNNQ.
+
+      Test avec des espaces :
+        Entrée : HELLO WORLD, décalage de 5.
+        Résultat attendu : MJQQT BTWQI.
+
+      Test du retour à l’alphabet (zéro-décalage) :
+        Entrée : Z, décalage de 1.
+        Résultat attendu : A.
+
+      Test d'une chaîne vide :
+        Entrée : "", décalage de 2.
+        Résultat attendu : "".
+
+      Test d'un décalage négatif :
+        Entrée : HELLO, décalage de -2.
+        Résultat attendu : FCJJM.
+
+      Test de gestion d'erreurs :
+        Tester avec une chaîne contenant des caractères non valides (par exemple, des chiffres ou des caractères spéciaux).
+        Résultat attendu : lever une exception ou ignorer les caractères non valides.
 1.  Pour chaque cas de test,
     1. écrivez le test JUnit correspondant dans la classe de test,
     1. vérifiez qu’il échoue,
