@@ -1,0 +1,32 @@
+# =========================
+# Maven-specific ignores
+# =========================
+
+# Maven target directory
+/target/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*.DS_Store
+
+# Maven-specific files
+.mvn/
+!/.mvn/wrapper/maven-wrapper.jar
+
+# Eclipse project files
+.classpath
+.project
+.settings/
+
+# OS-specific files
+Thumbs.db
+.DS_Store
+
+# Package files
+*.jar
+*.war
+*.ear

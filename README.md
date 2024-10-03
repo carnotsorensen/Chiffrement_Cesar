@@ -28,31 +28,37 @@ Il pourra éventuellement être nécessaire de [configurer le proxy](http://mave
 À chaque étape, validez vos modifications avec `git` et si nécessaire, exécutez le cycle maven adapté pour vérifier vos manipulations.
 
 1.  Quelles conventions utilise Maven pour l’arborescence des répertoires ?
-    > RÉPONDRE ICI
+    > La convention par défaut qu'utilise Maven est "Convention over Configuration", ce qui signifie que si nous respectons cette structure, nous n'aurons pas besoin de spécifier les chemins dans le fichier pom.xml. Maven les détecte automatiquement et configure les différentes phases (compilation, tests, etc.) en fonction de cette arborescence.
 1.  Examinez le projet Maven ainsi que le fichier de description et répondez aux questions suivantes :
     1.  Dans quel répertoire se trouvent les fichiers sources du projet ? Les sources des tests ?
-        > RÉPONDRE ICI
+        > les fichiers sources du projet se trouvent dans src/main/java/fr/uvsq/cprog/mvnjunit/App.java
+        > les fichiers sources des tests du projet se trouvent dans src/test/java/fr/uvsq/cprog/mvnjunit/AppTest.java
     1. Quelles sont les coordonnées du projet ?
-        > RÉPONDRE ICI
+        >  groupId : fr.uvsq.cprog (Identifiant du groupe)
+            artifactId : mvnjunit (Nom unique du projet )
+            version : 1.0-SNAPSHOT (version du projet)
     1. À quoi sert la propriété `project.build.sourceEncoding` ?
-        > RÉPONDRE ICI
+        > La propriété `project.build.sourceEncoding` dans Maven est utilisée pour spécifier l'encodage des fichiers source du projet. Elle est particulièrement importante pour garantir que les fichiers sources, comme les fichiers Java et les fichiers de ressources (propriétés, XML, etc.), sont correctement interprétés lors des différentes phases du cycle de vie Maven, telles que la compilation et les tests.
     1. Quelles versions des sources et de la JVM sont utilisés ?
-        > RÉPONDRE ICI
+        > Version des sources (source) : Détermine la version du langage Java utilisée pour écrire le code. Dans notre projet c'est la version: 1.7.
+        > Version de la JVM cible (target) : Détermine la compatibilité du bytecode avec une version particulière de la JVM.dans notre projet c'est la version : 1.7
     1. Quelle version de JUnit est configurée ? À quoi sert la balise `scope` ?
-        > RÉPONDRE ICI
+        > La version du JUnit configurée est la version 4.11
+        > La balise `scope` dans Maven est utilisée pour définir la portée d'une dépendance, c'est-à-dire dans quelles phases du cycle de vie du projet Maven (compilation, test, exécution, etc.) une dépendance doit être disponible.
     1. À quoi sert la section `pluginManagement` ?
-        > RÉPONDRE ICI
+        > la section `pluginManagement`permet de définir les versions et les configurations par défaut des plugins, mais les plugins eux-mêmes ne sont pas automatiquement activés dans le projet. Ils doivent être explicitement déclarés dans la section plugins de build pour être utilisés.
 1.  Modifiez la configuration du projet de la façon suivante :
     1.  fixez la version des sources et des .class pour utiliser la version 17 de Java
     1.  utilisez la dernière version stable de JUnit 4 (cf. [MVNRepository](https://mvnrepository.com/))
 1.  Ajoutez un fichier `.gitignore` adapté aux projets Maven (cf. [A collection of .gitignore templates](https://github.com/github/gitignore)) et ajoutez-y les fichiers et répertoires de votre IDE.
 1.  Quelle commande Maven permet de :
     1.  créer un `jar` du projet ?
-        > RÉPONDRE ICI
+        > Pour créer un fichier `jar` de notre projet Maven, nous utilisons la commande 
+        > mvn package
     1. lancer les tests ?
-        > RÉPONDRE ICI
+        > mvn test
     1. supprimer tous les fichiers issus de la compilation ?
-        > RÉPONDRE ICI
+        > mvn clean
 1.  Ajoutez une classe `ChaineCryptee` et une classe `ChaineCrypteeTest` dans les répertoires et packages appropriés.
     Supprimez les classes d'exemple `App` et `AppTest`.
 1.  Énumérez une liste de cas de tests à réaliser en n'oubliant pas les cas d'erreur.
