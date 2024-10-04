@@ -63,33 +63,26 @@ Il pourra éventuellement être nécessaire de [configurer le proxy](http://mave
     Supprimez les classes d'exemple `App` et `AppTest`.
 1.  Énumérez une liste de cas de tests à réaliser en n'oubliant pas les cas d'erreur.
     > Test de base du chiffrement :
-        Entrée : A, décalage de 3.
+        Entrée : A, décalage de 3. 
         Résultat attendu : D.
-
       Test du déchiffrement avec décalage positif :
         Entrée cryptée : D, décalage de 3.
         Résultat attendu après décryptage : A.
-
       Test avec plusieurs lettres :
         Entrée : HELLO, décalage de 2.
         Résultat attendu : JGNNQ.
-
       Test avec des espaces :
         Entrée : HELLO WORLD, décalage de 5.
         Résultat attendu : MJQQT BTWQI.
-
       Test du retour à l’alphabet (zéro-décalage) :
         Entrée : Z, décalage de 1.
         Résultat attendu : A.
-
       Test d'une chaîne vide :
         Entrée : "", décalage de 2.
         Résultat attendu : "".
-
       Test d'un décalage négatif :
         Entrée : HELLO, décalage de -2.
         Résultat attendu : FCJJM.
-
       Test de gestion d'erreurs :
         Tester avec une chaîne contenant des caractères non valides (par exemple, des chiffres ou des caractères spéciaux).
         Résultat attendu : lever une exception ou ignorer les caractères non valides.
