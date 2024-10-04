@@ -19,7 +19,6 @@ public class ChaineCryptee {
   private String chaine;
   private int decalage;
 
- 
   /**
    * Constructeur privé pour la classe {@code ChaineCryptee}.
    * Cette méthode est utilisée pour empêcher la création directe d'instances,
@@ -30,6 +29,9 @@ public class ChaineCryptee {
    * @param decalage le décalage utilisé pour le chiffrement ou le déchiffrement
    */
   private ChaineCryptee(String chaine, int decalage) {
+    if (chaine == null) {
+      throw new IllegalArgumentException("La chaîne ne peut pas être null.");
+    }
     this.chaine = chaine;
     this.decalage = decalage;
   }
@@ -87,6 +89,9 @@ public class ChaineCryptee {
    * @return la chaîne de caractères après l'application du décalage
    */
   private String crypte(int decalage) {
+    if (chaine == null) {
+      throw new IllegalArgumentException("La chaîne ne peut pas être null.");
+    }
     StringBuilder result = new StringBuilder();
     for (char c : chaine.toCharArray()) {
       result.append(decaleCaractere(c, decalage));

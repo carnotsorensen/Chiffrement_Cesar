@@ -62,28 +62,28 @@ Il pourra éventuellement être nécessaire de [configurer le proxy](http://mave
 1.  Ajoutez une classe `ChaineCryptee` et une classe `ChaineCrypteeTest` dans les répertoires et packages appropriés.
     Supprimez les classes d'exemple `App` et `AppTest`.
 1.  Énumérez une liste de cas de tests à réaliser en n'oubliant pas les cas d'erreur.
-    > Test de base du chiffrement :
+    > Test de base du chiffrement :<br>
         Entrée : A, décalage de 3. 
-        Résultat attendu : D.
-      Test du déchiffrement avec décalage positif :
+        Résultat attendu : D. 
+      Test du déchiffrement avec décalage positif :<br>
         Entrée cryptée : D, décalage de 3.
         Résultat attendu après décryptage : A.
-      Test avec plusieurs lettres :
+      Test avec plusieurs lettres : <br>
         Entrée : HELLO, décalage de 2.
         Résultat attendu : JGNNQ.
-      Test avec des espaces :
+      Test avec des espaces : <br>
         Entrée : HELLO WORLD, décalage de 5.
         Résultat attendu : MJQQT BTWQI.
-      Test du retour à l’alphabet (zéro-décalage) :
+      Test du retour à l’alphabet (zéro-décalage) :<br>
         Entrée : Z, décalage de 1.
         Résultat attendu : A.
-      Test d'une chaîne vide :
+      Test d'une chaîne vide :<br>
         Entrée : "", décalage de 2.
         Résultat attendu : "".
-      Test d'un décalage négatif :
+      Test d'un décalage négatif :<br>
         Entrée : HELLO, décalage de -2.
         Résultat attendu : FCJJM.
-      Test de gestion d'erreurs :
+      Test de gestion d'erreurs :<br>
         Tester avec une chaîne contenant des caractères non valides (par exemple, des chiffres ou des caractères spéciaux).
         Résultat attendu : lever une exception ou ignorer les caractères non valides.
 1.  Pour chaque cas de test,
@@ -94,7 +94,7 @@ Il pourra éventuellement être nécessaire de [configurer le proxy](http://mave
     1. appliquez un étape de refactoring sur les tests et la classe si nécessaire.
 1.  Comment se comporte votre classe si la chaîne passée au constructeur est `null` ?
 Vous pouvez utiliser le débogueur pour identifier le problème (s'il y a un problème) au niveau de `crypte`.
-    > RÉPONDRE ICI
+    >  Lorsque nous passons une chaîne `null` et que nous exécutons le code avec un débogueur, le débogueur nous montre une `NullPointerException` au moment où l'application appel la fonction `crypte`.
     1. ajoutez un test pour prendre en compte la chaîne `null`,
     1. si nécessaire, modifiez la classe pour faire passer le test
 1. Changez la représentation interne de la classe : seule la chaîne cryptée est stockée (plus la chaîne en clair).

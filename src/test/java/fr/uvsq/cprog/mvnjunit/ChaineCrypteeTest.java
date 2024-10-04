@@ -51,6 +51,13 @@ public class ChaineCrypteeTest {
     ChaineCryptee chaine = ChaineCryptee.deEnClair("ABC1", 3); // Caractère non valide '1'
     chaine.crypte(); // Cela doit lancer IllegalArgumentException
   }
+  
+  @Test(expected = IllegalArgumentException.class)
+  public void testChaineNull() {
+    ChaineCryptee chaineNull = ChaineCryptee.deEnClair(null, 3); // chaine vide
+    chaineNull.crypte(); // Cela doit lancer IllegalArgumentException
+  }
+
 }
 
 
