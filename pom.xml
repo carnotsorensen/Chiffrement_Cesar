@@ -80,7 +80,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>monpackage.ChaineCryptee</mainClass>
+                            <mainClass>fr.uvsq.cprog.mvnjunit.ChaineCryptee</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
