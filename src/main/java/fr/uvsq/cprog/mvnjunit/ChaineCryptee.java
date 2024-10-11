@@ -1,5 +1,8 @@
 package fr.uvsq.cprog.mvnjunit;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 /**
  * La classe {@code ChaineCryptee} permet de chiffrer et de déchiffrer une chaîne de caractères 
  * en utilisant un chiffrement par décalage (chiffrement de César). Elle prend en charge uniquement 
@@ -18,6 +21,9 @@ package fr.uvsq.cprog.mvnjunit;
 public class ChaineCryptee {
   private String chaine;
   private int decalage;
+  
+  private static final Logger logger = LoggerFactory.getLogger(ChaineCryptee.class);
+
 
   /**
    * Constructeur privé pour la classe {@code ChaineCryptee}.
@@ -120,15 +126,16 @@ public class ChaineCryptee {
   
 //Méthode main pour démontrer les fonctionnalités
   public static void main(String[] args) {
-      // Crée une chaîne en clair et la crypte
+      
+   // Crée une chaîne en clair et la crypte
       ChaineCryptee chaineEnClair = ChaineCryptee.deEnClair("HELLO WORLD", 3);
-      System.out.println("Chaîne en clair : " + chaineEnClair.chaine);
-      System.out.println("Chaîne cryptée : " + chaineEnClair.crypte());
+      logger.info("Chaîne en clair : {}", chaineEnClair.chaine);
+      logger.info("Chaîne cryptée : {}", chaineEnClair.crypte());
 
       // Crée une chaîne cryptée et la décrypte
       ChaineCryptee chaineCryptee = ChaineCryptee.deCryptee("MH VXLV XQH FKDLQH FUBSWHH", 3);
-      System.out.println("Chaîne cryptée : " + chaineCryptee.chaine);
-      System.out.println("Chaîne décryptée : " + chaineCryptee.decrypte());
+      logger.info("Chaîne cryptée : {}", chaineCryptee.chaine);
+      logger.info("Chaîne décryptée : {}", chaineCryptee.decrypte());
   }
 
 }
