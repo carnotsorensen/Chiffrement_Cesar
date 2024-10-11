@@ -72,6 +72,19 @@
       </plugins>
     </pluginManagement>
     	<plugins>
+			<!-- Plugin Maven JAR pour créer un JAR exécutable -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.0.2</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>monpackage.ChaineCryptee</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
             <!-- Plugin Checkstyle -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

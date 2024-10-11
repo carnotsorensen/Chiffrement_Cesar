@@ -117,6 +117,19 @@ public class ChaineCryptee {
     }
     return (char) (((c - 'A' + decalage + 26) % 26) + 'A');
   }
+  
+//Méthode main pour démontrer les fonctionnalités
+  public static void main(String[] args) {
+      // Crée une chaîne en clair et la crypte
+      ChaineCryptee chaineEnClair = ChaineCryptee.deEnClair("HELLO WORLD", 3);
+      System.out.println("Chaîne en clair : " + chaineEnClair.chaine);
+      System.out.println("Chaîne cryptée : " + chaineEnClair.crypte());
+
+      // Crée une chaîne cryptée et la décrypte
+      ChaineCryptee chaineCryptee = ChaineCryptee.deCryptee("MH VXLV XQH FKDLQH FUBSWHH", 3);
+      System.out.println("Chaîne cryptée : " + chaineCryptee.chaine);
+      System.out.println("Chaîne décryptée : " + chaineCryptee.decrypte());
+  }
 
 }
 
